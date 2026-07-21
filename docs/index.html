@@ -216,5 +216,23 @@ footer a{font-weight:600}
   <p class="small">画面はすべて iPhone シミュレータでの実操作を録画したものです。</p>
 </footer>
 
+<script>
+  // 全動画を確実にループ・自動再生させる（loop属性が効かないブラウザ対策）。
+  document.querySelectorAll('video').forEach(function (v) {
+    v.loop = true; v.muted = true; v.setAttribute('playsinline', '');
+    v.addEventListener('ended', function () {
+      try { v.currentTime = 0; v.play(); } catch (e) {}
+    });
+    var tryPlay = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    tryPlay();
+    // 画面内に入ったら再生（初回自動再生がブロックされた場合の保険）
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) tryPlay(); });
+      }, { threshold: 0.25 }).observe(v);
+    }
+  });
+</script>
+
 </body>
 </html>
