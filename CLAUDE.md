@@ -124,3 +124,25 @@ pm-server は X 認証情報も投稿機能も持たず、自動投稿は構造�
 3. pm_session_summary で要約を保存する
 4. 未コミットの変更があればコミットする
 <!-- pm-server:end -->
+
+## 公開（GitHub / GitHub Pages）ルール
+
+GitHub への **public 公開**や動画付き **GitHub Pages** 公開を行う時は、専用の仕組みを使う。
+（この節は pm-server 管理ブロックの外なので上書きされない）
+
+- **スキル**: `github-public-publish`（`.claude/skills/`）— 安全公開ワークフローの手順。
+- **エージェント**: `publish-agent`（`.claude/agents/`）— 公開専用サブエージェント。
+
+### 必須ルール
+1. 「GitHubに公開」「publicでpush」「Pagesで公開」「動画付きで公開」等の依頼が来たら、
+   `publish-agent` に委任するか、スキル `github-public-publish` の手順に従う。
+2. **public 公開前に機密スキャンを必ず実施**（非ASCIIファイル名対応の `-z` 経路で全追跡ファイルを走査）。
+   第三者のメール/氏名/端末UDID/Apple Team ID/トークン/秘密鍵/パスワード等を検出する。
+3. **1件でも見つかったら停止**し、AskUserQuestion で対処（レダクト/除外/private）を選ばせる。
+   自己判断で公開しない。コミット済みなら amend＋**タグ貼り直し**で履歴もクリーンにする。
+4. Pages 反映は `status` でなく **配信内容**（curl で 200・新サイズ・loop JS）で確認する。
+5. ショーケース動画は **短くループする**もの（各≤~12秒、`loop` 属性＋ended再生の JS 保険）。
+
+### この案件の公開先（参考）
+- リポジトリ: `TWUW-b/FocusFlow`（public）
+- Pages: `https://twuw-b.github.io/FocusFlow/`（`master /docs`）
