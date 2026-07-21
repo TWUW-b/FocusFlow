@@ -56,10 +56,19 @@ enum Format {
         "\(Int((ratio * 100).rounded()))%"
     }
 
-    /// 相対的な残り時間（"あと約2時間30分" 等）。
+    /// 着手までの目安。今日は残り時間、明日以降は短い相対/日付で示す（行が長くなり過ぎないように）。
     static func relativeUntil(_ date: Date, now: Date = Date()) -> String {
         let diff = Int(date.timeIntervalSince(now))
         if diff <= 0 { return "時間になりました" }
+        let cal = Calendar.current
+        if !cal.isDateInToday(date) {
+            if cal.isDateInTomorrow(date) { return "明日" }
+            let days = cal.dateComponents([.day],
+                        from: cal.startOfDay(for: now),
+                        to: cal.startOfDay(for: date)).day ?? 0
+            if (2...6).contains(days) { return "\(days)日後" }
+            return dayShort.string(from: date)   // 例: 7/25
+        }
         let m = diff / 60
         if m < 60 { return "あと約\(m)分" }
         let h = m / 60

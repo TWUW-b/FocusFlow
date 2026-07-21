@@ -153,6 +153,7 @@ struct TodayView: View {
                     .font(.title3)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(task.title).font(.headline).foregroundStyle(.primary)
+                        .lineLimit(1)
                     HStack(spacing: 8) {
                         Label(Format.time.string(from: task.scheduledAt), systemImage: "clock")
                         Label(Format.minutesLabel(task.plannedMinutes), systemImage: "timer")
@@ -163,11 +164,15 @@ struct TodayView: View {
                     }
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                 }
-                Spacer()
+                Spacer(minLength: 8)
                 Text(overdue ? "判断" : Format.relativeUntil(task.scheduledAt, now: now))
                     .font(.caption2)
                     .foregroundStyle(overdue ? Color.orange : Color(.tertiaryLabel))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
             }
             .contentShape(Rectangle())
         }
