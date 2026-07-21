@@ -1,0 +1,22 @@
+# Xcode / Swift
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+.DS_Store
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# CocoaPods / Carthage (未使用だが念のため)
+Pods/
+Carthage/Build/
+
+# pm-server の管理データ（内部の運用メタ・個人情報を含み得るため公開しない）
+.pm/
+
+# 実機インストール手順（署名情報・端末識別子・個人情報を含むため公開しない）
+docs/dev/
